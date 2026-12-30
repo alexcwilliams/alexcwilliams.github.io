@@ -1,38 +1,135 @@
 {
-  "updated": "2025-02-10T00:00:00Z",
+  "updated": "2026-12-29T00:00:00Z",
   "title": "Bandon Invitational",
-  "days": ["OM", "BD", "BT"],
+  "days": [
+    "SR",
+    "BD",
+    "ALT",
+    "BT"
+  ],
   "teams": [
     {
-      "name": "LBC",
-      "captain": "Capt. Eric Fickes",
-      "scores": [8, 14, 15],
-      "logo": "img/lbc.png"
+      "name": "Team Alex",
+      "captain": "Capt. Alex Williams",
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "logo": "avatars/alexW.png"
     },
     {
-      "name": "TST",
-      "captain": "Capt. Josh Jenkins",
-      "scores": [11, 8, 10],
-      "logo": "img/tst.png"
+      "name": "Team Mike",
+      "captain": "Capt. Mike H",
+      "scores": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "logo": "avatars/mikeH.png"
     }
   ],
   "teamScoreboards": [
     {
-      "title": "Leaf Blower Collective",
+      "title": "Team Alex",
+      "short": "Team Alex",
       "players": [
-        { "first": "Eric", "last": "Fickes", "scores": [3, 4, 4]},
-        { "first": "Alex", "last": "Williams", "scores": [3, 3, 5]},
-        { "first": "Big City", "last": "Skulina", "scores": [1, 1, 2]},
-        { "first": "Steve", "last": "Foerstner", "scores": [1, 6, 4]}
+        {
+          "first": "Alex",
+          "last": "Williams",
+          "avatar": "avatars/alexW.png",
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "first": "Seth",
+          "last": "",
+          "avatar": "avatars/sethG.png",
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "first": "Steve",
+          "last": "Foerstner",
+          "avatar": "avatars/steveF.png",
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "first": "Eric",
+          "last": "Fickes",
+          "avatar": "avatars/ericF.png",
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
       ]
     },
     {
-      "title": "Theseus String Theory",
+      "title": "Team Mike",
+      "short": "Team Mike",
       "players": [
-        { "first": "Josh", "last": "Jenkins", "scores": [3, 1, 0]},
-        { "first": "Broku", "last": "Sanders", "scores": [2, 1.5, 3]},
-        { "first": "Jeff", "last": "Shoemaker", "scores": [3.5, 0, 2]},
-        { "first": "Mike", "last": "Towle", "scores": [2.5, 5.5, 4]}
+        {
+          "first": "Mike H",
+          "last": "",
+          "avatar": "avatars/mikeH.png",
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "first": "Mike T",
+          "last": "Towle",
+          "avatar": "avatars/mikeT.png",
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "first": "Deuce",
+          "last": "",
+          "avatar": "avatars/deuce.svg",
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "first": "Jeff",
+          "last": "Shoemaker",
+          "avatar": "avatars/jeffS.png",
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
       ]
     }
   ]

@@ -623,7 +623,7 @@
 
     @media only screen and (min-width: 480px) {
       .scoreboard {
-        grid-template-columns: minmax(12rem, 1fr) repeat(3, 2rem) 5rem;
+        grid-template-columns: minmax(9rem, 1fr) repeat(4, 2rem) 5rem;
       }
 
       .scoreboard-title {
@@ -632,7 +632,7 @@
 
       .scoreboard-quarters {
         display: flex;
-        grid-column: 2 / span 3;
+        grid-column: 2 / span 4;
         grid-row: 1 / span 1;
         border-bottom: 1px solid var(--line);
       }
@@ -648,15 +648,15 @@
       }
 
       .scoreboard-total {
-        grid-column: 5 / span 1;
+        grid-column: 6 / span 1;
       }
 
       .scoreboard-team {
-        grid-template-columns: minmax(12rem, 1fr) repeat(3, 2rem) 5rem;
+        grid-template-columns: minmax(9rem, 1fr) repeat(4, 2rem) 5rem;
       }
 
       .team-details {
-        padding-right: 3rem;
+        padding-right: 0.5rem;
       }
 
       .team-score {
@@ -783,17 +783,17 @@
       </div>
       <div class="container">
         <img src="img/B-I.png" alt="Bandon Invitational" class="hero-logo">
-        <h1>Itinerary for the 2026 <br />Bandon Invitational</h1>
+        <h1>Itinerary for the 2027 <br />Bandon Invitational</h1>
       </div>
     </header>
 
     <nav class="quick-nav">
       <div class="container">
         <div class="nav-wrap">
+          <a href="#Sun">SUN</a>
+          <a href="#Mon">MON</a>
+          <a href="#Tue">TUE</a>
           <a href="#Wed">WED</a>
-          <a href="#Thu">THU</a>
-          <a href="#Fri">FRI</a>
-          <a href="#Sat">SAT</a>
           <a href="">•</a>
           <a href="#Wea">WTHR</a>
           <a href="#Shu">RIDE</a>
@@ -803,94 +803,115 @@
     </nav>
 
     <main class="container ">
-      <section class="section card schedule-card" id="Wed">
-        <a href="https://coursepreview.golf/oldmacdonald/?hole=1" target="_blank" rel="noopener"><img src="img/oldmac.png" alt="Old Macdonald" class="course-logo"></a>
-        <h2>Wednesday • 2/11</h2>
+      <section class="section card schedule-card" id="Sun">
+        <a href="https://coursepreview.golf/sheepranch/?hole=1" target="_blank" rel="noopener"><img src="img/sheep.png" alt="Sheep Ranch" class="course-logo"></a>
+        <h2>Sunday • 1/31</h2>
+        <div class="subhead">Four-Ball • 36 Points</div>
         <ul class="schedule-list">
+          <li class="schedule-item">
+            <div class="time-badge">9:10</div>
+            <span>Alex, Seth vs Mike H, Mike T</span>
+          </li>
           <li class="schedule-item">
             <div class="time-badge">9:20</div>
-            <span>Alex, Steve vs Jeff, Mike</span>
-          </li>
-        </ul>
-        <ul class="schedule-list">
-          <li class="schedule-item">
-            <div class="time-badge">9:30</div>
-            <span>Eric, Big City vs Broku, Josh</span>
+            <span>Steve, Eric vs Deuce, Jeff</span>
           </li>
         </ul>
       </section>
 
       <section class="section card schedule-card">
         <a href="https://coursepreview.golf/bandonpreserve/?hole=1" target="_blank" rel="noopener"><img src="img/preserve.png" alt="Bandon Preserve" class="course-logo"></a>
-        <h2>Wednesday • 2/11 PM</h2>
-        <div class="subhead">(2-Man Scramble - 3 Clubs Only)</div>
-        <ul class="schedule-list" style="width: min(420px, 100%);">
+        <h2>Sunday PM • 1/31</h2>
+        <ul class="schedule-list">
           <li class="schedule-item">
             <div class="time-badge">3:15</div>
-            <span>All Players</span>
+            <span>Group 1</span>
+          </li>
+          <li class="schedule-item">
+            <div class="time-badge">3:30</div>
+            <span>Group 2</span>
           </li>
         </ul>
       </section>
 
-      <section class="section card schedule-card" id="Thu">
+      <section class="section card schedule-card" id="Mon">
         <a href="https://coursepreview.golf/bandondunes/?hole=1" target="_blank" rel="noopener"><img src="img/bandunes.png" alt="Bandon Dunes" class="course-logo"></a>
-        <h2>Thursday • 2/12</h2>
+        <h2>Monday • 2/1</h2>
+        <div class="subhead">Four-Ball • 36 Points</div>
         <ul class="schedule-list">
           <li class="schedule-item">
-            <div class="time-badge">10:00</div>
-            <span>Eric, Steve vs Jeff, Josh</span>
+            <div class="time-badge">10:20</div>
+            <span>Alex, Eric vs Mike T, Jeff</span>
           </li>
           <li class="schedule-item">
-            <div class="time-badge">10:10</div>
-            <span>Alex, Big City vs Broku, Mike</span>
+            <div class="time-badge">10:30</div>
+            <span>Seth, Steve vs Mike H, Deuce</span>
           </li>
         </ul>
       </section>
 
-      <section class="section card schedule-card" id="Fri">
-        <a href="https://coursepreview.golf/bandontrails/?hole=1" target="_blank" rel="noopener"><img src="img/btrails.png" alt="Bandon Trails" class="course-logo"></a>
-        <h2>Friday • 2/13 AM</h2>
+      <section class="section card schedule-card">
+        <a href="https://coursepreview.golf/bandondunes/?hole=1" target="_blank" rel="noopener"><img src="img/bandunes.png" alt="Bandon Dunes" class="course-logo"></a>
+        <h2>Monday PM • 2/1</h2>
+        <div class="subhead">Alternate Shot, 9 Holes • 18 Points</div>
         <ul class="schedule-list">
           <li class="schedule-item">
-            <div class="time-badge">9:20</div>
-            <span>Big City, Steve vs Broku, Jeff</span>
+            <div class="time-badge">TBD</div>
+            <span>Seth, Eric vs Deuce, Jeff</span>
           </li>
           <li class="schedule-item">
-            <div class="time-badge">9:30</div>
-            <span>Alex, Eric vs Josh, Mike</span>
+            <div class="time-badge">TBD</div>
+            <span>Alex, Steve vs Mike H, Mike T</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section card schedule-card" id="Tue">
+        <a href="https://coursepreview.golf/bandontrails/?hole=1" target="_blank" rel="noopener"><img src="img/btrails.png" alt="Bandon Trails" class="course-logo"></a>
+        <h2>Tuesday • 2/2</h2>
+        <div class="subhead">Four-Ball • 36 Points</div>
+        <ul class="schedule-list">
+          <li class="schedule-item">
+            <div class="time-badge">8:20</div>
+            <span>Seth, Steve vs Mike H, Jeff</span>
+          </li>
+          <li class="schedule-item">
+            <div class="time-badge">8:30</div>
+            <span>Alex, Eric vs Deuce, Mike T</span>
           </li>
         </ul>
       </section>
 
       <section class="section card schedule-card">
         <a href="https://coursepreview.golf/shortys/?hole=1" target="_blank" rel="noopener"><img src="img/shortys.png" alt="Shorty's" class="course-logo"></a>
-        <h2>Friday • 2/13 PM</h2>
-        <div class="subhead">(2-Man Scramble)</div>
-        <ul class="schedule-list" style="width: min(420px, 100%);">
+        <h2>Tuesday PM • 2/2</h2>
+        <ul class="schedule-list">
           <li class="schedule-item">
-            <div class="time-badge">3:00</div>
-            <span>All Players</span>
+            <div class="time-badge">2:00</div>
+            <span>Group 1</span>
+          </li>
+          <li class="schedule-item">
+            <div class="time-badge">2:15</div>
+            <span>Group 2</span>
           </li>
         </ul>
       </section>
 
-      <section class="section card schedule-card" id="Sat">
+      <section class="section card schedule-card" id="Wed">
         <a href="https://coursepreview.golf/pacificdunes/?hole=1" target="_blank" rel="noopener"><img src="img/pacdunes.png" alt="Pacific Dunes" class="course-logo"></a>
-        <h2>Saturday • 2/14</h2>
+        <h2>Wednesday • 2/3</h2>
+        <div class="subhead">Free Play</div>
         <ul class="schedule-list">
           <li class="schedule-item">
             <div class="time-badge">10:00</div>
-            <span>Alex, Broku, Mike, Steve</span>
+            <span>Steve, Deuce vs Alex, Mike H</span>
           </li>
           <li class="schedule-item">
             <div class="time-badge">10:10</div>
-            <span>Big City, Eric, Jeff, Josh</span>
+            <span>Seth, Eric vs Mike T, Jeff</span>
           </li>
         </ul>
       </section>
-
-
-
 
       <section class="section card weather-card" id="Wea">
         <iframe class="weather-iframe" srcdoc='<!doctype html><html><head><style>body{margin:0;padding:0;overflow:hidden;font-family:Arial,sans-serif}</style></head><body><a class="weatherwidget-io" href="https://forecast7.com/en/43d12n124d41/bandon/?unit=us" data-label_1="BANDON" data-label_2="Invitational" data-font="Noto Sans" data-icons="Climacons" data-days="5" data-theme="clear">BANDON WEATHER</a><script>(function(){var link=document.querySelector(".weatherwidget-io");if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){link.setAttribute("data-theme","dark");link.setAttribute("data-basecolor","#171a20");link.setAttribute("data-accent","rgba(255, 255, 255, 0.1)");}})();</script><script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="https://weatherwidget.io/js/widget.min.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","weatherwidget-io-js");</script></body></html>' title="Bandon Weather" scrolling="no"></iframe>
@@ -908,32 +929,33 @@
         <img src="img/dinner.png" alt="Dinner" class="course-logo">
         <h2>Dinner Schedule</h2>
         <div class="stack">
-          <div class="dinner-day">Tuesday • 2/10</div>
+          <div class="dinner-day">Saturday • 1/30</div>
+          <div class="subhead">Check-in • Chrome Lake available</div>
           <ul class="schedule-list">
             <li class="schedule-item with-logo">
-              <div class="time-badge">7:00</div>
+              <div class="time-badge">OPEN</div>
               <span>
-                <button class="menu-link" type="button" data-modal="menu" data-pdf="https://bandondunesgolf.com/wp-content/uploads/2025/08/McKees-Pub-Menu-8-1-25-Dinner.pdf">McKee's Pub</button>
+                <button class="menu-link" type="button" data-modal="menu" data-pdf="https://bandondunesgolf.com/wp-content/uploads/2025/08/McKees-Pub-Menu-8-1-25-Dinner.pdf">McKee's Pub</button><br><small>No reservations</small>
               </span>
               <img class="schedule-logo" src="avatars/mckees.png" alt="McKee's Pub logo">
             </li>
           </ul>
 
-          <div class="dinner-day">Wednesday • 2/11</div>
+          <div class="dinner-day">Sunday • 1/31</div>
           <ul class="schedule-list">
             <li class="schedule-item with-logo">
-              <div class="time-badge">7:00</div>
+              <div class="time-badge">8:00</div>
               <span>
-                <button class="menu-link" type="button" data-modal="menu" data-pdf="https://bandondunesgolf.com/wp-content/uploads/2025/10/GTG-Dinner-Menu-9-30-25.pdf">Ghost Creek</button>
+                <button class="menu-link" type="button" data-modal="menu" data-pdf="https://bandondunesgolf.com/wp-content/uploads/2025/10/GTG-Dinner-Menu-9-30-25.pdf">Ghost Tree Grill</button>
               </span>
-              <img class="schedule-logo" src="avatars/ghosttree.png" alt="Ghost Creek logo">
+              <img class="schedule-logo" src="avatars/ghosttree.png" alt="Ghost Tree Grill logo">
             </li>
           </ul>
 
-          <div class="dinner-day">Thursday • 2/12</div>
+          <div class="dinner-day">Monday • 2/1</div>
           <ul class="schedule-list">
             <li class="schedule-item with-logo">
-              <div class="time-badge">6:30</div>
+              <div class="time-badge">8:00</div>
               <span>
                 <button class="menu-link" type="button" data-modal="menu" data-pdf="https://bandondunesgolf.com/wp-content/uploads/2025/10/Dinner-Gallery-Menu-10-28-25.pdf">The Gallery</button>
               </span>
@@ -941,14 +963,14 @@
             </li>
           </ul>
 
-          <div class="dinner-day">Friday • 2/13</div>
+          <div class="dinner-day">Tuesday • 2/2</div>
           <ul class="schedule-list">
             <li class="schedule-item with-logo">
-              <div class="time-badge">6:30</div>
+              <div class="time-badge">OPEN</div>
               <span>
-                <button class="menu-link" type="button" data-modal="menu" data-pdf="https://bandondunesgolf.com/wp-content/uploads/2025/11/Pacific-Grill-Menus-10-16-25-Dinner.pdf">Pacific Grill</button>
+                <button class="menu-link" type="button" data-modal="menu" data-pdf="https://bandondunesgolf.com/wp-content/uploads/2025/08/McKees-Pub-Menu-8-1-25-Dinner.pdf">McKee's Pub</button><br><small>No reservations</small>
               </span>
-              <img class="schedule-logo" src="avatars/pacgrill.png" alt="Pacific Grill logo">
+              <img class="schedule-logo" src="avatars/mckees.png" alt="McKee's Pub logo">
             </li>
           </ul>
         </div>
@@ -960,8 +982,9 @@
         <div class="scoreboard" id="scoreboard">
           <div class="scoreboard-title" id="scoreboard-title">Bandon Invitational</div>
           <div class="scoreboard-quarters" id="scoreboard-quarters">
-            <span>OM</span>
+            <span>SR</span>
             <span>BD</span>
+            <span>ALT</span>
             <span>BT</span>
           </div>
           <div class="scoreboard-total">T</div>
@@ -969,13 +992,14 @@
             <div class="scoreboard-team">
               <div class="team-details">
                 <div class="team-logo">
-                  <img src="img/lbc.png" alt="LBC">
+                  <img src="avatars/alexW.png" alt="Team Alex">
                 </div>
                 <div class="team-text">
-                  <div class="team-name">LBC</div>
-                  <div class="team-captain">Capt. Eric Fickes</div>
+                  <div class="team-name">Team Alex</div>
+                  <div class="team-captain">Capt. Alex Williams</div>
                 </div>
               </div>
+              <div class="team-score">0</div>
               <div class="team-score">0</div>
               <div class="team-score">0</div>
               <div class="team-score">0</div>
@@ -984,13 +1008,14 @@
             <div class="scoreboard-team">
               <div class="team-details">
                 <div class="team-logo">
-                  <img src="img/tst.png" alt="TST">
+                  <img src="avatars/mikeH.png" alt="Team Mike">
                 </div>
                 <div class="team-text">
-                  <div class="team-name">TST</div>
-                  <div class="team-captain">Capt. Josh Jenkins</div>
+                  <div class="team-name">Team Mike</div>
+                  <div class="team-captain">Capt. Mike H</div>
                 </div>
               </div>
+              <div class="team-score">0</div>
               <div class="team-score">0</div>
               <div class="team-score">0</div>
               <div class="team-score">0</div>
@@ -1003,20 +1028,24 @@
 
       <section class="section card faq" id="FAQ">
         <h2>FAQs</h2>
-        <h3>Best Ball Team Match Play</h3>
-        <p>Old Mac, Bandon, &amp; Trails: 1pt/hole</p>
-        <p>(No Carryover Holes). Total team score</p>
-        <p>after Trails wins $800 pot.</p>
+        <h3>Four-Ball Team Match Play</h3>
+        <p>Gross better ball. Sheep Ranch, Bandon Dunes, &amp; Trails</p>
+        <p>Plus 9 holes of alternate shot at Bandon Dunes</p>
 
-        <h3>Leaf Blower Collective</h3>
-        <p>Alex, Big City, Eric, Steve</p>
+        <h3>Scoring</h3>
+        <p>Win a hole: 1pt • Tie: ½pt • Loss: 0pts</p>
+        <p>No carryovers. 126 total points.</p>
+        <p>Most points after Tuesday wins.</p>
 
-        <h3>Theseus String Theory</h3>
-        <p>Broku Jeff, Josh, Mike</p>
+        <h3>Team Alex</h3>
+        <p>Alex (C), Seth, Steve, Eric</p>
 
-        <h3>Roomates:</h3>
-        <p>Alex/Steve, Eric/Josh</p>
-        <p>Jeff/Mike, Big City/Broku</p>
+        <h3>Team Mike</h3>
+        <p>Mike H (C), Mike T, Deuce, Jeff</p>
+
+        <h3>Roommates:</h3>
+        <p>Alex/Mike H, Steve/Deuce</p>
+        <p>Seth/Mike T, Eric/Jeff</p>
       </section>
     </main>
   </div>
