@@ -9,7 +9,7 @@
   ],
   "teams": [
     {
-      "name": "Team Alex",
+      "name": "Smash Factor",
       "captain": "Capt. Alex Williams",
       "scores": [
         0,
@@ -33,8 +33,8 @@
   ],
   "teamScoreboards": [
     {
-      "title": "Team Alex",
-      "short": "Team Alex",
+      "title": "Smash Factor",
+      "short": "Smash Factor",
       "players": [
         {
           "first": "Alex",
