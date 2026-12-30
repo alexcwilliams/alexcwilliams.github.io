@@ -21,7 +21,7 @@
     },
     {
       "name": "Team Mike",
-      "captain": "Capt. Mike H",
+      "captain": "Capt. Mike Hansen",
       "scores": [
         0,
         0,
@@ -49,7 +49,7 @@
         },
         {
           "first": "Seth",
-          "last": "",
+          "last": "GaRey",
           "avatar": "avatars/sethG.png",
           "scores": [
             0,
@@ -88,7 +88,7 @@
       "players": [
         {
           "first": "Mike H",
-          "last": "",
+          "last": "Hansen",
           "avatar": "avatars/mikeH.png",
           "scores": [
             0,
@@ -110,8 +110,8 @@
         },
         {
           "first": "Deuce",
-          "last": "",
-          "avatar": "avatars/deuce.svg",
+          "last": "Fabian",
+          "avatar": "avatars/deuceF.png",
           "scores": [
             0,
             0,
