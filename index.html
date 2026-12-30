@@ -1261,6 +1261,11 @@
                 var nameEl = document.createElement("div");
                 nameEl.className = "team-name";
                 nameEl.textContent = player.first || "";
+                if (player.isCaptain) {
+                  var mark = document.createElement("small");
+                  mark.textContent = "(C) ";
+                  nameEl.prepend(mark);
+                }
 
                 var lastEl = document.createElement("div");
                 lastEl.className = "team-captain";

@@ -38,6 +38,7 @@
       "players": [
         {
           "first": "Alex",
+          "isCaptain": true,
           "last": "Williams",
           "avatar": "avatars/alexW.png",
           "scores": [
@@ -88,6 +89,7 @@
       "players": [
         {
           "first": "Mike H",
+          "isCaptain": true,
           "last": "Hansen",
           "avatar": "avatars/mikeH.png",
           "scores": [
