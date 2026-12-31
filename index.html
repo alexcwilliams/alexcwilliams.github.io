@@ -1069,6 +1069,9 @@
           </div>
         </div>
         <div class="team-scoreboards" id="team-scoreboards"></div>
+        <div class="stack">
+          <a class="cta" href="https://docs.google.com/spreadsheets/d/1suKdadS40K4DbDFh1rt76XET8Vkpj2oaCsTwwCn5yp0/edit" target="_blank" rel="noopener">Enter Scores</a>
+        </div>
       </section>
 
       <section class="section card faq" id="FAQ">
@@ -1160,14 +1163,56 @@
         return;
       }
 
+      // Scores are typed into this Google Sheet. scoreboard.json supplies names and photos.
+      var SHEET_CSV = "https://docs.google.com/spreadsheets/d/1suKdadS40K4DbDFh1rt76XET8Vkpj2oaCsTwwCn5yp0/gviz/tq?tqx=out:csv";
+      var sheetRows = null; // last good read, kept if a later fetch fails
+
+      function fetchSheet() {
+        return fetch(SHEET_CSV + "&t=" + Date.now(), { cache: "no-store" })
+          .then(function (response) {
+            if (!response.ok) throw new Error("Sheet fetch failed");
+            return response.text();
+          })
+          .then(function (text) {
+            var rows = text.trim().split(/\r?\n/).map(function (line) {
+              return line.split(",").map(function (cell) { return cell.replace(/^"|"$/g, "").trim(); });
+            });
+            if (rows[0][0] === "Player") sheetRows = rows;
+          })
+          .catch(function () {});
+      }
+
+      function applySheet(data) {
+        if (!sheetRows) return data;
+        var header = sheetRows[0];
+        (data.teamScoreboards || []).forEach(function (board) {
+          (board.players || []).forEach(function (player) {
+            var row = sheetRows.find(function (r) { return r[0] === player.first; });
+            if (!row) return;
+            player.scores = data.days.map(function (day) {
+              return parseFloat(row[header.indexOf(day)]) || 0;
+            });
+          });
+          (data.teams || []).forEach(function (team) {
+            if (team.name !== board.title) return;
+            team.scores = data.days.map(function (_, i) {
+              return board.players.reduce(function (sum, p) { return sum + (p.scores[i] || 0); }, 0);
+            });
+          });
+        });
+        return data;
+      }
+
       function loadScores() {
-      fetch("scoreboard.json", { cache: "no-store" })
+      Promise.all([fetch("scoreboard.json", { cache: "no-store" }), fetchSheet()])
+        .then(function (results) { return results[0]; })
         .then(function (response) {
           if (!response.ok) {
             throw new Error("Scoreboard fetch failed");
           }
           return response.json();
         })
+        .then(applySheet)
         .then(function (data) {
           if (!data || !Array.isArray(data.teams)) {
             return;
