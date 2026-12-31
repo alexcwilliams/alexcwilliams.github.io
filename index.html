@@ -244,6 +244,31 @@
       margin: -72px auto 20px;
     }
 
+    .course-link {
+      display: block;
+      position: relative;
+      width: 110px;
+      margin: -72px auto 20px;
+    }
+
+    .course-link .course-logo {
+      margin: 0;
+    }
+
+    /* "opens in new window" badge at 10 o'clock */
+    .course-link::after {
+      content: "";
+      position: absolute;
+      top: 13px;
+      left: -6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #d0d0d6;
+      box-shadow: var(--shadow-2);
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a92e55' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3'/%3E%3C/svg%3E") center / 15px no-repeat;
+    }
+
     .card h2 {
       margin: 0;
       font-size: clamp(22px, 2.8vw, 30px);
@@ -698,8 +723,13 @@
         border-radius: 20px;
       }
 
-      .course-logo {
+      .course-logo,
+      .course-link {
         margin-top: -70px;
+      }
+
+      .course-link .course-logo {
+        margin-top: 0;
       }
 
       .schedule-item {
@@ -804,7 +834,7 @@
 
     <main class="container ">
       <section class="section card schedule-card" id="Sun">
-        <a href="https://coursepreview.golf/sheepranch/?hole=1" target="_blank" rel="noopener"><img src="img/sheep.png" alt="Sheep Ranch" class="course-logo"></a>
+        <a class="course-link" title="Course flyover" href="https://coursepreview.golf/sheepranch/?hole=1" target="_blank" rel="noopener"><img src="img/sheep.png" alt="Sheep Ranch" class="course-logo"></a>
         <h2>Sunday • 1/31</h2>
         <div class="subhead">Four-Ball</div>
         <ul class="schedule-list">
@@ -820,7 +850,7 @@
       </section>
 
       <section class="section card schedule-card">
-        <a href="https://coursepreview.golf/bandonpreserve/?hole=1" target="_blank" rel="noopener"><img src="img/preserve.png" alt="Bandon Preserve" class="course-logo"></a>
+        <a class="course-link" title="Course flyover" href="https://coursepreview.golf/bandonpreserve/?hole=1" target="_blank" rel="noopener"><img src="img/preserve.png" alt="Bandon Preserve" class="course-logo"></a>
         <h2>Sunday PM • 1/31</h2>
         <div class="subhead">2 man scramble. Pairings are low score/high score from Sheep. $20 per team.</div>
         <ul class="schedule-list">
@@ -832,7 +862,7 @@
       </section>
 
       <section class="section card schedule-card" id="Mon">
-        <a href="https://coursepreview.golf/bandondunes/?hole=1" target="_blank" rel="noopener"><img src="img/bandunes.png" alt="Bandon Dunes" class="course-logo"></a>
+        <a class="course-link" title="Course flyover" href="https://coursepreview.golf/bandondunes/?hole=1" target="_blank" rel="noopener"><img src="img/bandunes.png" alt="Bandon Dunes" class="course-logo"></a>
         <h2>Monday • 2/1</h2>
         <div class="subhead">Four-Ball</div>
         <ul class="schedule-list">
@@ -848,7 +878,7 @@
       </section>
 
       <section class="section card schedule-card">
-        <a href="https://coursepreview.golf/bandondunes/?hole=1" target="_blank" rel="noopener"><img src="img/bandunes.png" alt="Bandon Dunes" class="course-logo"></a>
+        <a class="course-link" title="Course flyover" href="https://coursepreview.golf/bandondunes/?hole=1" target="_blank" rel="noopener"><img src="img/bandunes.png" alt="Bandon Dunes" class="course-logo"></a>
         <h2>Monday PM • 2/1</h2>
         <div class="subhead">Alternate Shot, 9 Holes</div>
         <ul class="schedule-list">
@@ -864,7 +894,7 @@
       </section>
 
       <section class="section card schedule-card" id="Tue">
-        <a href="https://coursepreview.golf/bandontrails/?hole=1" target="_blank" rel="noopener"><img src="img/btrails.png" alt="Bandon Trails" class="course-logo"></a>
+        <a class="course-link" title="Course flyover" href="https://coursepreview.golf/bandontrails/?hole=1" target="_blank" rel="noopener"><img src="img/btrails.png" alt="Bandon Trails" class="course-logo"></a>
         <h2>Tuesday • 2/2</h2>
         <div class="subhead">Four-Ball</div>
         <ul class="schedule-list">
@@ -880,7 +910,7 @@
       </section>
 
       <section class="section card schedule-card">
-        <a href="https://coursepreview.golf/shortys/?hole=1" target="_blank" rel="noopener"><img src="img/shortys.png" alt="Shorty's" class="course-logo"></a>
+        <a class="course-link" title="Course flyover" href="https://coursepreview.golf/shortys/?hole=1" target="_blank" rel="noopener"><img src="img/shortys.png" alt="Shorty's" class="course-logo"></a>
         <h2>Tuesday PM • 2/2</h2>
         <div class="subhead">Skins. $20 per player. You can bring 3 clubs.</div>
         <ul class="schedule-list">
@@ -892,7 +922,7 @@
       </section>
 
       <section class="section card schedule-card" id="Wed">
-        <a href="https://coursepreview.golf/pacificdunes/?hole=1" target="_blank" rel="noopener"><img src="img/pacdunes.png" alt="Pacific Dunes" class="course-logo"></a>
+        <a class="course-link" title="Course flyover" href="https://coursepreview.golf/pacificdunes/?hole=1" target="_blank" rel="noopener"><img src="img/pacdunes.png" alt="Pacific Dunes" class="course-logo"></a>
         <h2>Wednesday • 2/3</h2>
         <div class="subhead">Free Play</div>
         <ul class="schedule-list">
