@@ -938,7 +938,28 @@
       </section>
 
       <section class="section card weather-card" id="Wea">
-        <iframe class="weather-iframe" srcdoc='<!doctype html><html><head><style>body{margin:0;padding:0;overflow:hidden;font-family:Arial,sans-serif}</style></head><body><a class="weatherwidget-io" href="https://forecast7.com/en/43d12n124d41/bandon/?unit=us" data-label_1="BANDON" data-label_2="Invitational" data-font="Noto Sans" data-icons="Climacons" data-days="5" data-theme="clear">BANDON WEATHER</a><script>(function(){var link=document.querySelector(".weatherwidget-io");if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){link.setAttribute("data-theme","dark");link.setAttribute("data-basecolor","#171a20");link.setAttribute("data-accent","rgba(255, 255, 255, 0.1)");}})();</script><script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="https://weatherwidget.io/js/widget.min.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","weatherwidget-io-js");</script></body></html>' title="Bandon Weather" scrolling="no"></iframe>
+        <iframe class="weather-iframe" srcdoc='<!doctype html><html><head><style>body{margin:0;padding:0;overflow:hidden;font-family:Arial,sans-serif}</style></head><body><a class="weatherwidget-io" href="https://forecast7.com/en/43d12n124d41/bandon/?unit=us" data-label_1="BANDON" data-label_2="Invitational" data-font="Noto Sans" data-icons="Climacons" data-days="5" data-theme="clear">BANDON WEATHER</a><script>(function(){var link=document.querySelector(".weatherwidget-io");if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){link.setAttribute("data-theme","dark");link.setAttribute("data-basecolor","#171a20");link.setAttribute("data-accent","rgba(255, 255, 255, 0.1)");}})();</script><script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="https://weatherwidget.io/js/widget.min.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","weatherwidget-io-js");</script>  <script>
+    // Home screen apps resume from memory, so reload if a newer page has been published.
+    (function () {
+      function checkForUpdate() {
+        if (document.hidden) return;
+        fetch(location.pathname, { method: "HEAD", cache: "no-store" })
+          .then(function (response) {
+            var latest = response.ok && response.headers.get("last-modified");
+            if (!latest || Date.parse(latest) - Date.parse(document.lastModified) < 2000) return;
+            // Only try once per version, so a stale cache can't cause a reload loop.
+            if (sessionStorage.getItem("reloadedFor") === latest) return;
+            sessionStorage.setItem("reloadedFor", latest);
+            location.reload();
+          })
+          .catch(function () {});
+      }
+
+      document.addEventListener("visibilitychange", checkForUpdate);
+      window.addEventListener("pageshow", checkForUpdate);
+    })();
+  </script>
+</body></html>' title="Bandon Weather" scrolling="no"></iframe>
       </section>
 
       <section class="section card schedule-card" id="Shu">
@@ -1139,6 +1160,7 @@
         return;
       }
 
+      function loadScores() {
       fetch("scoreboard.json", { cache: "no-store" })
         .then(function (response) {
           if (!response.ok) {
@@ -1328,8 +1350,38 @@
           }
         })
         .catch(function () {
-          // Keep the static fallback if the fetch fails.
+          // Keep whatever is showing if the fetch fails.
         });
+      }
+
+      loadScores();
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) loadScores();
+      });
+      setInterval(function () {
+        if (!document.hidden) loadScores();
+      }, 60000);
+    })();
+  </script>
+  <script>
+    // Home screen apps resume from memory, so reload if a newer page has been published.
+    (function () {
+      function checkForUpdate() {
+        if (document.hidden) return;
+        fetch(location.pathname, { method: "HEAD", cache: "no-store" })
+          .then(function (response) {
+            var latest = response.ok && response.headers.get("last-modified");
+            if (!latest || Date.parse(latest) - Date.parse(document.lastModified) < 2000) return;
+            // Only try once per version, so a stale cache can't cause a reload loop.
+            if (sessionStorage.getItem("reloadedFor") === latest) return;
+            sessionStorage.setItem("reloadedFor", latest);
+            location.reload();
+          })
+          .catch(function () {});
+      }
+
+      document.addEventListener("visibilitychange", checkForUpdate);
+      window.addEventListener("pageshow", checkForUpdate);
     })();
   </script>
 </body>
