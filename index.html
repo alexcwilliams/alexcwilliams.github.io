@@ -255,18 +255,18 @@
       margin: 0;
     }
 
-    /* "opens in new window" badge at 10 o'clock */
+    /* flyover preview badge at 2 o'clock */
     .course-link::after {
       content: "";
       position: absolute;
       top: 13px;
-      left: -6px;
+      right: -6px;
       width: 28px;
       height: 28px;
       border-radius: 50%;
       border: 1px solid #d0d0d6;
       box-shadow: var(--shadow-2);
-      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a92e55' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3'/%3E%3C/svg%3E") center / 15px no-repeat;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a92e55' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / 15px no-repeat;
     }
 
     .card h2 {
