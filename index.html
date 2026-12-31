@@ -1069,8 +1069,8 @@
           </div>
         </div>
         <div class="team-scoreboards" id="team-scoreboards"></div>
-        <div class="stack">
-          <a class="cta" href="https://docs.google.com/spreadsheets/d/1suKdadS40K4DbDFh1rt76XET8Vkpj2oaCsTwwCn5yp0/edit" target="_blank" rel="noopener">Enter Scores</a>
+        <div class="stack" id="enter-scores" hidden>
+          <a class="cta" href="score.html">Enter Scores</a>
         </div>
       </section>
 
@@ -1152,6 +1152,11 @@
       });
     })();
   </script>
+  <script src="scores.js"></script>
+  <script>
+    // The button appears once score saving is connected.
+    document.getElementById("enter-scores").hidden = !SCORE_API;
+  </script>
   <script>
     (function () {
       var scoreboard = document.getElementById("scoreboard");
@@ -1163,40 +1168,35 @@
         return;
       }
 
-      // Scores are typed into this Google Sheet. scoreboard.json supplies names and photos.
-      var SHEET_CSV = "https://docs.google.com/spreadsheets/d/1suKdadS40K4DbDFh1rt76XET8Vkpj2oaCsTwwCn5yp0/gviz/tq?tqx=out:csv";
-      var sheetRows = null; // last good read, kept if a later fetch fails
+      // Hole results come from the score entry page. scoreboard.json supplies names and photos.
+      var holes = null; // last good read, kept if a later fetch fails
 
-      function fetchSheet() {
-        return fetch(SHEET_CSV + "&t=" + Date.now(), { cache: "no-store" })
-          .then(function (response) {
-            if (!response.ok) throw new Error("Sheet fetch failed");
-            return response.text();
-          })
-          .then(function (text) {
-            var rows = text.trim().split(/\r?\n/).map(function (line) {
-              return line.split(",").map(function (cell) { return cell.replace(/^"|"$/g, "").trim(); });
-            });
-            if (rows[0][0] === "Player") sheetRows = rows;
-          })
+      function fetchHoles() {
+        if (!SCORE_API) return Promise.resolve();
+        return fetch(SCORE_API, { cache: "no-store" })
+          .then(function (response) { return response.json(); })
+          .then(function (data) { holes = data.holes; })
           .catch(function () {});
       }
 
-      function applySheet(data) {
-        if (!sheetRows) return data;
-        var header = sheetRows[0];
+      function applyHoles(data) {
+        if (!holes) return data;
+        var totals = {}; // totals[day][player]
+        holes.forEach(function (row) {
+          var match = MATCHES.find(function (m) { return m.id === row[0]; });
+          if (!match) return;
+          var day = totals[match.day] = totals[match.day] || {};
+          var points = holePoints(row[2]);
+          Object.keys(points).forEach(function (name) { day[name] = (day[name] || 0) + points[name]; });
+        });
         (data.teamScoreboards || []).forEach(function (board) {
           (board.players || []).forEach(function (player) {
-            var row = sheetRows.find(function (r) { return r[0] === player.first; });
-            if (!row) return;
-            player.scores = data.days.map(function (day) {
-              return parseFloat(row[header.indexOf(day)]) || 0;
-            });
+            player.scores = data.days.map(function (day) { return (totals[day] || {})[player.first] || 0; });
           });
           (data.teams || []).forEach(function (team) {
             if (team.name !== board.title) return;
             team.scores = data.days.map(function (_, i) {
-              return board.players.reduce(function (sum, p) { return sum + (p.scores[i] || 0); }, 0);
+              return board.players.reduce(function (sum, p) { return sum + p.scores[i]; }, 0);
             });
           });
         });
@@ -1204,7 +1204,7 @@
       }
 
       function loadScores() {
-      Promise.all([fetch("scoreboard.json", { cache: "no-store" }), fetchSheet()])
+      Promise.all([fetch("scoreboard.json", { cache: "no-store" }), fetchHoles()])
         .then(function (results) { return results[0]; })
         .then(function (response) {
           if (!response.ok) {
@@ -1212,7 +1212,7 @@
           }
           return response.json();
         })
-        .then(applySheet)
+        .then(applyHoles)
         .then(function (data) {
           if (!data || !Array.isArray(data.teams)) {
             return;

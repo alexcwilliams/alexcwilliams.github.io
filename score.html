@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link href="https://fonts.bunny.net/css?family=figtree:400,600,700,800" rel="stylesheet">
+<title>Enter Scores</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f5f5f5; --ink: #1f1f24; --muted: #5c5c66; --card: #fff; --line: #dedede; --on: #fdeef3; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1115; --ink: #f2f2f4; --muted: #b0b0ba; --card: #171a20; --line: #2b2f3a; --on: #3a1f2b; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Figtree, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 390px; margin: auto; padding: 16px; text-align: center; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  .top { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  .sub { color: var(--muted); font-size: 14px; }
+  button, input { font: inherit; color: inherit; font-weight: 700; border: 2px solid var(--line); border-radius: 14px; background: var(--card); }
+  button { cursor: pointer; touch-action: manipulation; }
+  .match { display: block; width: 100%; margin-top: 10px; padding: 14px; text-align: left; }
+  .match span { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
+  .status { margin: 14px 0; padding: 14px; border-radius: 14px; background: linear-gradient(120deg, #3f5efb, #b52b46); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+  .status b { display: block; font-size: 32px; }
+  nav { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 14px; }
+  nav button { font-size: 22px; width: 52px; height: 44px; }
+  h2 { margin: 0; font-size: 30px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .pick { padding: 14px 4px; font-size: 18px; }
+  .pick img { width: 64px; height: 64px; border-radius: 50%; display: inline-block; margin: 0 -4px 6px; }
+  .pick div { margin-top: 2px; }
+  .on { border-color: #a92e55; background: var(--on); }
+  .wide { width: 100%; margin-top: 10px; padding: 14px; font-size: 17px; }
+  #pin { width: 100%; box-sizing: border-box; padding: 12px; margin-top: 10px; text-align: center; }
+  .note { margin-top: 14px; font-size: 13px; color: var(--muted); min-height: 1.4em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="./">‹ Itinerary</a><a href="#" id="matches" hidden>All matches</a></div>
+
+  <section id="list">
+    <h2>Enter Scores</h2>
+    <div class="sub">Pick your match</div>
+    <div id="matchList"></div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="sub" id="title"></div>
+    <div class="status"><span>Smash Factor<b id="a">0</b></span><span id="thru"></span><span>Team Mike<b id="b">0</b></span></div>
+    <nav><button type="button" id="prev" aria-label="Previous hole">‹</button><h2 id="hole"></h2><button type="button" id="next" aria-label="Next hole">›</button></nav>
+    <div class="sub" id="ask"></div>
+    <div class="grid" id="players"></div>
+    <button type="button" class="wide" id="half">Halved</button>
+    <button type="button" class="wide" id="clear">Clear this hole</button>
+  </section>
+
+  <form id="pinForm" hidden>
+    <input id="pin" inputmode="numeric" autocomplete="off" placeholder="Group PIN">
+    <button class="wide" type="submit">Save PIN</button>
+  </form>
+  <div class="note" id="note"></div>
+</main>
+<script src="scores.js"></script>
+<script>
+(function () {
+  var PHOTOS = { "Alex": "alexW", "Seth": "sethG", "Steve": "steveF", "Eric": "ericF", "Mike H": "mikeH", "Mike T": "mikeT", "Deuce": "deuceF", "Jeff": "jeffS" };
+  var $ = function (id) { return document.getElementById(id); };
+  var saved = JSON.parse(localStorage.getItem("holes") || "{}");     // last known results
+  var pending = JSON.parse(localStorage.getItem("pending") || "{}"); // taps not yet sent
+  var pin = localStorage.getItem("pin") || "";
+  var match = null, hole = 1, tied = null, sending = false, pinNeeded = false;
+
+  function store() {
+    localStorage.setItem("holes", JSON.stringify(saved));
+    localStorage.setItem("pending", JSON.stringify(pending));
+  }
+  function key(m, h) { return m + ":" + h; }
+  function result(m, h) { var k = key(m, h); return k in pending ? pending[k] : saved[k] || ""; }
+
+  function totals(m) {
+    var a = 0, b = 0, thru = 0;
+    for (var h = 1; h <= m.holes; h++) {
+      var r = result(m.id, h);
+      if (!r) continue;
+      thru++;
+      var points = holePoints(r);
+      Object.keys(points).forEach(function (name) { if (m.a.indexOf(name) > -1) a += points[name]; else b += points[name]; });
+    }
+    return { a: a, b: b, thru: thru };
+  }
+
+  function note() {
+    var waiting = Object.keys(pending).length;
+    $("pinForm").hidden = !(SCORE_API && (!pin || pinNeeded));
+    $("note").textContent = !SCORE_API ? "Not connected yet: scores stay on this phone only."
+      : pinNeeded ? "That PIN didn't work."
+      : waiting ? waiting + " hole(s) waiting to send. Keep this page handy." : "All scores saved.";
+  }
+
+  function choices() {
+    // In alternate shot a pair is one choice; otherwise each player is.
+    if (match.alt) return [match.a.join("+"), match.b.join("+")];
+    return [match.a[0], match.b[0], match.a[1], match.b[1]];
+  }
+
+  function draw() {
+    $("list").hidden = !!match;
+    $("play").hidden = !match;
+    $("matches").hidden = !match;
+    note();
+    if (!match) {
+      $("matchList").innerHTML = MATCHES.map(function (m) {
+        var t = totals(m);
+        return '<button type="button" class="match" data-match="' + m.id + '">' + m.course + " • " + m.time +
+          "<span>" + m.a.join(" & ") + " vs " + m.b.join(" & ") + (t.thru ? " • " + t.a + "–" + t.b + " thru " + t.thru : "") + "</span></button>";
+      }).join("");
+      return;
+    }
+    var t = totals(match), current = result(match.id, hole);
+    var winners = tied || (current ? current.split("|") : []);
+    $("title").textContent = match.course + " • " + match.time;
+    $("a").textContent = t.a;
+    $("b").textContent = t.b;
+    $("thru").textContent = "thru " + t.thru;
+    $("hole").textContent = "Hole " + hole;
+    $("ask").textContent = tied ? (match.alt ? "" : "Tap the two who tied, one from each team") : "Who won the hole?";
+    $("players").innerHTML = choices().map(function (c) {
+      return '<button type="button" class="pick' + (winners.indexOf(c) > -1 ? " on" : "") + '" data-pick="' + c + '">' +
+        c.split("+").map(function (n) { return '<img src="avatars/' + PHOTOS[n] + '.png" alt="">'; }).join("") +
+        "<div>" + c.split("+").join(" & ") + "</div></button>";
+    }).join("");
+    $("half").className = "wide" + (tied || current.indexOf("|") > -1 ? " on" : "");
+  }
+
+  function record(value) {
+    pending[key(match.id, hole)] = value;
+    tied = null;
+    store();
+    draw();
+    send();
+    if (value && hole < match.holes) {
+      var from = hole;
+      setTimeout(function () { if (hole === from) go(1); }, 350);
+    }
+  }
+
+  function go(step) {
+    hole = Math.min(match.holes, Math.max(1, hole + step));
+    tied = null;
+    draw();
+  }
+
+  function send() {
+    var k = Object.keys(pending)[0];
+    if (sending || !k || !SCORE_API || !pin || pinNeeded) return;
+    sending = true;
+    var value = pending[k], parts = k.split(":");
+    // A plain-text body avoids a preflight request, which Apps Script can't answer.
+    fetch(SCORE_API, { method: "POST", body: JSON.stringify({ pin: pin, match: parts[0], hole: Number(parts[1]), result: value }) })
+      .then(function (response) { return response.json(); })
+      .then(function (reply) {
+        sending = false;
+        if (!reply.ok) { pinNeeded = reply.error === "pin"; note(); return; }
+        saved[k] = value;
+        if (pending[k] === value) delete pending[k];
+        store();
+        note();
+        send();
+      })
+      .catch(function () { sending = false; note(); });
+  }
+
+  function refresh() {
+    if (!SCORE_API || document.hidden) return;
+    fetch(SCORE_API, { cache: "no-store" })
+      .then(function (response) { return response.json(); })
+      .then(function (data) {
+        saved = {};
+        data.holes.forEach(function (row) { saved[key(row[0], row[1])] = row[2]; });
+        store();
+        draw();
+      })
+      .catch(function () {});
+    send();
+  }
+
+  $("matchList").addEventListener("click", function (e) {
+    var button = e.target.closest("[data-match]");
+    if (!button) return;
+    match = MATCHES.find(function (m) { return m.id === button.dataset.match; });
+    hole = 1;
+    while (hole < match.holes && result(match.id, hole)) hole++;
+    tied = null;
+    draw();
+  });
+  $("players").addEventListener("click", function (e) {
+    var button = e.target.closest("[data-pick]");
+    if (!button) return;
+    var c = button.dataset.pick;
+    if (!tied) return record(c);
+    var side = match.a.indexOf(c) > -1 ? match.a : match.b;
+    tied = tied.filter(function (n) { return side.indexOf(n) === -1; }).concat(c);
+    if (tied.length === 2) record(tied.join("|"));
+    else draw();
+  });
+  $("half").addEventListener("click", function () {
+    if (match.alt) return record(choices().join("|"));
+    tied = tied ? null : [];
+    draw();
+  });
+  $("clear").addEventListener("click", function () { record(""); });
+  $("prev").addEventListener("click", function () { go(-1); });
+  $("next").addEventListener("click", function () { go(1); });
+  $("matches").addEventListener("click", function (e) { e.preventDefault(); match = null; draw(); });
+  $("pinForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    pin = $("pin").value.trim();
+    pinNeeded = false;
+    localStorage.setItem("pin", pin);
+    note();
+    send();
+  });
+  document.addEventListener("visibilitychange", refresh);
+  window.addEventListener("online", refresh);
+  setInterval(refresh, 20000);
+  draw();
+  refresh();
+})();
+</script>
+</body>
+</html>
